@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Houdini Traffic System — Jongwon Pak</title>
+<meta name="description" content="Procedural city traffic built in Houdini. Python-driven lane logic, arc-based turning paths, and instanced cars running a full city grid." />
+<style>
+  :root{--bg:#0b0d10;--panel:#14181d;--line:#232a32;--text:#e8edf2;--muted:#9aa7b4;--accent:#6ea8ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  header{position:sticky;top:0;background:rgba(11,13,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+  .bar a{color:var(--text);text-decoration:none;font-weight:700}
+  .bar a span{color:var(--accent)}
+  .bar nav a{font-weight:500;color:var(--muted);margin-left:18px;font-size:14px}
+  main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+  .tag{color:var(--accent);letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+  h1{font-size:40px;line-height:1.15;margin:10px 0 14px}
+  .lede{color:var(--muted);font-size:18px;max-width:760px}
+  video{width:100%;border-radius:14px;border:1px solid var(--line);margin:26px 0 8px;background:#000}
+  .cap{color:var(--muted);font-size:13px;margin:0 0 30px}
+  h2{font-size:24px;margin:44px 0 12px}
+  p{color:#cfd8e0;max-width:800px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:18px}
+  figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  figure img{width:100%;display:block}
+  figcaption{padding:10px 14px;color:var(--muted);font-size:13px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+  .fact{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .fact b{display:block;font-size:20px}
+  .fact span{color:var(--muted);font-size:13px}
+  .back{display:inline-block;margin-top:50px;color:var(--accent);text-decoration:none}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer div{max-width:1080px;margin:0 auto;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a href="../">Jongwon Pak<span>.</span></a>
+    <nav><a href="../#rd">R&amp;D</a><a href="../#experience">Experience</a><a href="../#about">About</a></nav>
+  </div>
+</header>
+<main>
+  <div class="tag">Houdini · Python · SOPs</div>
+  <h1>Houdini Traffic System</h1>
+  <p class="lede">Procedural city traffic built in Houdini. Python-driven lane logic with outer and inner lane rules, arc-based turning paths through intersections, and instanced cars running a full city grid.</p>
+
+  <video controls playsinline poster="assets/traffic-poster.jpg">
+    <source src="assets/traffic-system-v2.webm" type="video/webm" />
+    <source src="assets/traffic-system-v2.mp4" type="video/mp4" />
+  </video>
+  <p class="cap">The system running a city grid — cars hold lanes, turn on arcs, and flow through intersections.</p>
+
+  <h2>How it works</h2>
+  <p>Each road segment carries lane data as point attributes. A Python pass reads the lane graph and builds turning arcs at every intersection, so a car entering a crossing already knows its exit lane. Cars are instanced onto the paths, and spacing rules keep them from overlapping. Outer and inner lane rules decide which lane a turning car takes, the same way real traffic keeps turning cars out of through lanes.</p>
+  <p>The whole setup is procedural. Change the city grid and the lane graph, turning arcs, and car flow rebuild from the new layout.</p>
+
+  <div class="facts">
+    <div class="fact"><b>Python</b><span>lane logic and turning arcs</span></div>
+    <div class="fact"><b>SOPs</b><span>instanced cars on paths</span></div>
+    <div class="fact"><b>Attributes</b><span>lane data drives every car</span></div>
+    <div class="fact"><b>Procedural</b><span>rebuilds from any city grid</span></div>
+  </div>
+
+  <h2>Views</h2>
+  <div class="grid">
+    <figure><img src="assets/traffic-beauty.jpg" alt="Rendered view of a city intersection with instanced cars flowing through it" loading="lazy" /><figcaption>Rendered view — instanced cars flowing through the intersection.</figcaption></figure>
+    <figure><img src="assets/traffic-topdown.jpg" alt="Top-down render showing cars holding their lanes through the crossing" loading="lazy" /><figcaption>Top-down render — outer and inner lane flow through the crossing.</figcaption></figure>
+    <figure><img src="assets/traffic-houdini.jpg" alt="The Houdini setup — top-down viewport, Python lane and turn code, and the SOP network" loading="lazy" /><figcaption>The setup in Houdini — viewport, Python lane and turn logic, and the node network.</figcaption></figure>
+    <figure><img src="assets/lane-graph.jpg" alt="Lane graph view of the traffic network" loading="lazy" /><figcaption>Lane graph — the network every car reads.</figcaption></figure>
+    <figure><img src="assets/roundabout-wide.jpg" alt="Roundabout traffic flowing through the procedural system" loading="lazy" /><figcaption>Roundabout — yielding and circulating flow.</figcaption></figure>
+    <figure><img src="assets/traffic-lights.jpg" alt="Traffic light logic in the procedural city" loading="lazy" /><figcaption>Traffic lights — signal logic at crossings.</figcaption></figure>
+  </div>
+
+  <a class="back" href="../#rd">← Back to R&amp;D</a>
+</main>
+<footer><div>Jongwon Pak — Senior FX Technical Director</div></footer>
+</body>
+</html>
