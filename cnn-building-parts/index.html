@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9SQMVVRG13"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9SQMVVRG13');</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a CNN Sees Building Parts — Jongwon Pak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1216;--panel:#171d24;--line:rgba(255,255,255,.09);--text:#eef1f4;--muted:#9aa7b3;--accent:#facc15;--blue:#3b82f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.65}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.topbar{border-bottom:1px solid var(--line);padding:16px 0}.topbar a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+.hero{padding:44px 0 10px}.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1;letter-spacing:-.03em;margin:14px 0}h1 em{font-style:normal;color:var(--accent)}
+.lede{color:var(--muted);font-size:1.08rem;max-width:62ch}.lede strong{color:var(--text)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.stat{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 16px}.stat b{display:block;font-size:1.3rem}.stat span{color:var(--muted);font-size:13px}
+video{width:100%;border-radius:18px;border:1px solid var(--line);background:#000}
+.caption{color:var(--muted);font-size:14px;margin:10px 2px 0}
+h2{font-size:1.6rem;letter-spacing:-.02em;margin:44px 0 8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
+.step{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:18px}.step .n{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:13px}
+.step h3{margin:8px 0 6px;font-size:1.05rem}.step p{margin:0;color:var(--muted);font-size:15px}
+.classes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{font-family:"JetBrains Mono",monospace;font-size:13px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 12px}
+.note{border-left:3px solid var(--accent);padding:4px 0 4px 16px;color:var(--muted);margin:26px 0}
+footer{border-top:1px solid var(--line);margin-top:52px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+footer a{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar"><a href="../">&larr; Jongwon Pak</a></div>
+<section class="hero">
+<div class="eyebrow">Machine Learning · Houdini TOPs · CNN</div>
+<h1>How a <em>CNN</em> sees building parts</h1>
+<p class="lede">A small neural network learns to name pieces of a building. <strong>Wall, roof, glass, door.</strong> The training images were rendered in Houdini TOPs, and this short film shows exactly what the network does with each picture, step by step.</p>
+<div class="stats">
+<div class="stat"><b>28×28</b><span>input picture size</span></div>
+<div class="stat"><b>10</b><span>building-part classes</span></div>
+<div class="stat"><b>49%</b><span>test accuracy</span></div>
+<div class="stat"><b>10%</b><span>random guessing</span></div>
+</div>
+<video controls autoplay muted loop playsinline poster="assets/poster.jpg" src="assets/cnn-building-parts.mp4"></video>
+<p class="caption">Three examples. Glass at 88 percent confidence, light at 89 percent, roof at 90 percent.</p>
+</section>
+
+<h2>What happens inside</h2>
+<div class="steps">
+<div class="step"><div class="n">01</div><h3>Input</h3><p>One building part is cut out and shrunk to a 28×28 picture. Small enough to learn from, big enough to keep the shape.</p></div>
+<div class="step"><div class="n">02</div><h3>Convolution</h3><p>A tiny 3×3 filter slides across the picture. It lights up where it finds an edge, a curve, or a corner. Like a stencil looking for one pattern.</p></div>
+<div class="step"><div class="n">03</div><h3>Feature maps</h3><p>Each filter makes its own map. One map sees vertical lines, another sees curves. Together they describe the shape.</p></div>
+<div class="step"><div class="n">04</div><h3>Pooling</h3><p>Every 2×2 block keeps only its biggest value. The picture gets smaller, but the important signals stay.</p></div>
+<div class="step"><div class="n">05</div><h3>Fully connected</h3><p>All signals mix together. The network weighs the evidence. Tall thin lines suggest glass. A wide flat shape suggests roof.</p></div>
+<div class="step"><div class="n">06</div><h3>Output</h3><p>Ten scores, one per class. The highest score is the answer, shown as a percentage.</p></div>
+</div>
+
+<h2>The ten classes</h2>
+<div class="classes">
+<span class="chip">wall</span><span class="chip">roof</span><span class="chip">window_frame</span><span class="chip">glass</span><span class="chip">door</span><span class="chip">trim</span><span class="chip">sign</span><span class="chip">light</span><span class="chip">fabric</span><span class="chip">column_misc</span>
+</div>
+
+<p class="note">49 percent accuracy is not production quality, and that is the point of the exercise. The network clearly learns real shape features, far above the 10 percent random baseline, from a small synthetic dataset rendered procedurally in Houdini. More data, larger images, and augmentation are the obvious next steps.</p>
+
+<h2>Why build this</h2>
+<p class="lede">FX and pipeline work increasingly meets machine learning. Synthetic data, scene understanding, and automated tagging all start here. Building the dataset in Houdini TOPs and training the model end to end shows the full loop. Procedural generation in, learned classification out.</p>
+
+<footer><a href="../">Back to portfolio</a> · Jongwon Pak, Senior FX Technical Director</footer>
+</div>
+</body>
+</html>
